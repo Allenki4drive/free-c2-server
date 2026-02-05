@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: free-c2-server
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: NGROK_AUTH_TOKEN
+        sync: false
+    numInstances: 1
+    healthCheckPath: /
+    domains:
+      - free-c2-server.onrender.com
